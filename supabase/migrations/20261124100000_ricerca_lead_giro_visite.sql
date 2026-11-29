@@ -16,11 +16,7 @@ alter table public.clienti add constraint clienti_modalita_contatto_check
   check (modalita_contatto is null or modalita_contatto in ('di_persona','telefono','da_definire'));
 create index if not exists clienti_priorita_idx on public.clienti (priorita);
 
--- 2) i già contattati senza esito tornano "da contattare" (il registro contatti resta intatto)
-update public.clienti
-   set stato = 'da_contattare',
-       note = trim(both E'\n' from coalesce(note,'') || E'\n\n' || 'Tornato in "da contattare" il 24/11/2026: già contattato, nessun esito (storico in registro contatti).')
- where stato = 'contattato';
+-- 2) Escluso su richiesta di Erik: gli stati contattato restano invariati.
 
 -- 3) giro proposte: priorità, modalità, distanza stimata da Casalzuigno e dati trovati online
 
