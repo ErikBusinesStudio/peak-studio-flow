@@ -29,6 +29,48 @@
       "when": 1795465623700,
       "tag": "0003_owner_only_gestionale_v2",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795995077001,
+      "tag": "0004_ricerca_lead_giro_visite",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795995116129,
+      "tag": "0005_biglietti_da_visita",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795995129331,
+      "tag": "0006_massaro_rifiutato",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795995155495,
+      "tag": "0007_lead_cittiglio",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795995185935,
+      "tag": "0008_sicurezza_solo_proprietario",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795995198731,
+      "tag": "0009_veterinario_rimosso",
+      "breakpoints": true
     }
   ]
 }

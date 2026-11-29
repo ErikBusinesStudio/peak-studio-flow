@@ -1,0 +1,55 @@
+-- Nuovi lead Cittiglio (giro 2) — aggiunti il 30/11/2026 da schede Google Maps passate da Erik.
+-- Distanze/tempi da Casalzuigno = stime da coordinate (fattore strada 1,3), come nel giro del 24/11.
+-- Inserimento idempotente: se il nome esiste già, la riga non viene duplicata.
+
+insert into public.clienti
+  (nome, referente, telefono, sito_web, social, indirizzo, comune, categoria, stato, fonte, ha_sito,
+   zona, latitudine, longitudine, distanza_km, minuti_da_casa, priorita, modalita_contatto, motivo_modalita,
+   da_confermare, note, ricerca_il)
+select v.* from (values
+  ('L''angolo di Laura - Moda e Abbigliamento Donna', null, '347 303 4064', null, null,
+   'Via Valcuvia 3', 'Cittiglio', 'negozi_commercio', 'da_contattare', 'Google Maps', false,
+   'Cittiglio', 45.89431, 8.66956, 4.4, 6, 32, 'di_persona',
+   'Negozio aperto al pubblico (apre mar ore 9). Accanto a La Bottega della Cartuccia (Via Valcuvia 1): visitarli insieme.',
+   'Verificare se ha un sito o solo social (Google non mostra un sito).',
+   'Google 30/11/2026: 4,9 ★ (13 recensioni); acquisti e ritiro in negozio; attività di proprietà di donne. Nessun sito indicato. Proposta: sito vetrina con catalogo/novità + collegamento Instagram.',
+   '2026-11-30'::date),
+  ('La Bottega della Cartuccia - Computer', null, '0332 601230', null, null,
+   'Via Valcuvia 1', 'Cittiglio', 'negozi_commercio', 'da_contattare', 'Google Maps', false,
+   'Cittiglio', 45.89431, 8.66956, 4.4, 6, 33, 'di_persona',
+   'Negozio aperto al pubblico (apre ore 9). Accanto a L''angolo di Laura: stesso passaggio.',
+   null,
+   'Google 30/11/2026: 4,8 ★ (33 recensioni); negozio accessori per computer. Nessun sito. Scheda Google NON rivendicata ("Rivendica questa attività"): proporre anche gestione scheda Google Business oltre al sito.',
+   '2026-11-30'::date),
+  ('Biocap Cittiglio', 'Daniela Rota', null, null, 'https://www.facebook.com/BIOCITTIGLIO17/',
+   'Via Guglielmo Marconi', 'Cittiglio', 'negozi_commercio', 'da_contattare', 'Ricerca Google (AI) + Facebook', false,
+   'Cittiglio', null, null, 5.0, 7, 34, 'di_persona',
+   'Negozio aperto al pubblico.',
+   'Civico incerto (15 o 27 a seconda delle fonti); telefono e orari mancanti; distanza stimata senza coordinate.',
+   'Ricerca 30/11/2026: alimentazione naturale e bio, macrobiotica, prodotti per intolleranze, cosmesi naturale, erboristeria, detersivi ecologici, oggettistica regalo. Gestito da Rota Daniela. Presente solo su Facebook. Proposta: sito vetrina + scheda Google Business.',
+   '2026-11-30'::date),
+  ('Impresa Funebre San Clemente', null, '0332 189 5074', 'https://www.sanclementeonoranzefunebri.it/', null,
+   'Via Provinciale 96', 'Cittiglio', 'artigiani_servizi', 'da_contattare', 'Google Maps', true,
+   'Cittiglio', 45.89556, 8.66531, 4.8, 7, 35, 'di_persona',
+   'Aperto 24 ore su 24.',
+   'Il sito indicato compare anche in un annuncio sponsorizzato di "Le Opere snc" (Bellinzago Novarese): verificare se il sito è davvero il loro e com''è fatto prima della visita.',
+   'Google 30/11/2026: 5,0 ★ (18 recensioni). Ha già un sito: valutare restyling solo se il sito è datato. Settore delicato: approccio sobrio.',
+   '2026-11-30'::date),
+  ('Bar Ristorante Visconti', null, '0332 610293', 'https://www.barristorantevisconti.it/', null,
+   'Via Provinciale 104', 'Cittiglio', 'ristorazione_bar', 'da_contattare', 'Google Maps', true,
+   'Cittiglio', 45.89544, 8.66469, 4.8, 7, 36, 'di_persona',
+   'Apre alle ore 10. Passare fuori dagli orari dei pasti (10–11:30 o 15–18).',
+   null,
+   'Google 30/11/2026: 4,0 ★ (134 recensioni); 10–20 € a persona; consumazione sul posto, asporto, consegna a domicilio. Ha un sito ma NON si apre (segnalato da Erik; verificato il 30/11: il server non risponde). Argomento di vendita forte: sito offline = clienti persi. Proposta: nuovo sito con menu + menu QR.',
+   '2026-11-30'::date),
+  ('Orologeria Oreficeria Luca di Banchio Pierluca', 'Pierluca Banchio', '320 445 3496', null, null,
+   'Via Provinciale 61', 'Cittiglio', 'negozi_commercio', 'da_contattare', 'Google', false,
+   'Cittiglio', null, null, 4.8, 7, 37, 'di_persona',
+   'Negozio aperto al pubblico; apre alle 16 (orari completi da verificare).',
+   'Orari completi mancanti; verificare se ha un sito; distanza stimata (vicino al Visconti).',
+   'Google 30/11/2026: 4,6 ★ (94 recensioni); negozio di orologi e oreficeria.',
+   '2026-11-30'::date)
+) as v(nome, referente, telefono, sito_web, social, indirizzo, comune, categoria, stato, fonte, ha_sito,
+       zona, latitudine, longitudine, distanza_km, minuti_da_casa, priorita, modalita_contatto, motivo_modalita,
+       da_confermare, note, ricerca_il)
+where not exists (select 1 from public.clienti c where lower(c.nome) = lower(v.nome));

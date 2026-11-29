@@ -37,67 +37,97 @@ export type Database = {
           categoria: string
           comune: string | null
           created_at: string
+          da_confermare: string | null
+          distanza_km: number | null
           email: string | null
           fonte: string | null
           ha_sito: boolean | null
           id: string
           indirizzo: string | null
+          latitudine: number | null
+          longitudine: number | null
+          minuti_da_casa: number | null
+          modalita_contatto: string | null
+          motivo_modalita: string | null
           motivo_rifiuto: string | null
           nome: string
           note: string | null
           orari: Json | null
+          priorita: number | null
           prossimo_contatto: string | null
           referente: string | null
+          ricerca_il: string | null
           sito_web: string | null
           social: string | null
           stato: string
           storico: boolean
           telefono: string | null
           updated_at: string
+          zona: string | null
         }
         Insert: {
           categoria?: string
           comune?: string | null
           created_at?: string
+          da_confermare?: string | null
+          distanza_km?: number | null
           email?: string | null
           fonte?: string | null
           ha_sito?: boolean | null
           id?: string
           indirizzo?: string | null
+          latitudine?: number | null
+          longitudine?: number | null
+          minuti_da_casa?: number | null
+          modalita_contatto?: string | null
+          motivo_modalita?: string | null
           motivo_rifiuto?: string | null
           nome: string
           note?: string | null
           orari?: Json | null
+          priorita?: number | null
           prossimo_contatto?: string | null
           referente?: string | null
+          ricerca_il?: string | null
           sito_web?: string | null
           social?: string | null
           stato?: string
           storico?: boolean
           telefono?: string | null
           updated_at?: string
+          zona?: string | null
         }
         Update: {
           categoria?: string
           comune?: string | null
           created_at?: string
+          da_confermare?: string | null
+          distanza_km?: number | null
           email?: string | null
           fonte?: string | null
           ha_sito?: boolean | null
           id?: string
           indirizzo?: string | null
+          latitudine?: number | null
+          longitudine?: number | null
+          minuti_da_casa?: number | null
+          modalita_contatto?: string | null
+          motivo_modalita?: string | null
           motivo_rifiuto?: string | null
           nome?: string
           note?: string | null
           orari?: Json | null
+          priorita?: number | null
           prossimo_contatto?: string | null
           referente?: string | null
+          ricerca_il?: string | null
           sito_web?: string | null
           social?: string | null
           stato?: string
           storico?: boolean
           telefono?: string | null
           updated_at?: string
+          zona?: string | null
         }
         Relationships: []
       }
@@ -268,6 +298,24 @@ export type Database = {
           notes?: string | null
           time?: string | null
           title?: string
+        }
+        Relationships: []
+      }
+      gestionale_admin: {
+        Row: {
+          aggiunto_il: string
+          email: string | null
+          user_id: string
+        }
+        Insert: {
+          aggiunto_il?: string
+          email?: string | null
+          user_id: string
+        }
+        Update: {
+          aggiunto_il?: string
+          email?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -706,6 +754,7 @@ export type Database = {
     }
     Functions: {
       is_app_owner: { Args: never; Returns: boolean }
+      is_gestionale_admin: { Args: never; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
