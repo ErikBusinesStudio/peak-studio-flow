@@ -48,13 +48,6 @@ select v.* from (values
    'Negozio aperto al pubblico; apre alle 16 (orari completi da verificare).',
    'Orari completi mancanti; verificare se ha un sito; distanza stimata (vicino al Visconti).',
    'Google 30/11/2026: 4,6 ★ (94 recensioni); negozio di orologi e oreficeria.',
-   '2026-11-30'::date),
-  ('Ambulatorio Veterinario Cittiglio', null, null, null, null,
-   null, 'Cittiglio', 'professionisti', 'da_contattare', 'Google Maps', false,
-   'Cittiglio', 45.89456, 8.66069, 5.3, 8, 38, 'da_definire',
-   'Senza telefono né orari: decidere dopo aver trovato i contatti.',
-   'Nome del veterinario, indirizzo esatto, telefono e orari mancanti (scheda Google con solo "Amb. Veterinario" e plus code VMV6+R7).',
-   'Google 30/11/2026: scheda minima senza recensioni, telefono né sito. Proposta: sito vetrina + scheda Google Business completa.',
    '2026-11-30'::date)
 ) as v(nome, referente, telefono, sito_web, social, indirizzo, comune, categoria, stato, fonte, ha_sito,
        zona, latitudine, longitudine, distanza_km, minuti_da_casa, priorita, modalita_contatto, motivo_modalita,
