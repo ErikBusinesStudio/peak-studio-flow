@@ -30,25 +30,19 @@ export function AuthGate({ children }: { children: (session: Session) => ReactNo
   return <>{children(session)}</>;
 }
 
+/** Accesso riservato: niente registrazione dalla pagina (gli account autorizzati sono in gestionale_admin). */
 function LoginCard() {
-  const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ kind: "err" | "ok"; text: string } | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    if (mode === "login") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setMsg({ kind: "err", text: error.message });
-    } else {
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
-      if (error) setMsg({ kind: "err", text: error.message });
-      else if (!data.session) setMsg({ kind: "ok", text: "Account creato. Controlla la email per confermare, poi accedi." });
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) setMsg("Accesso non riuscito. Controlla email e password.");
     setBusy(false);
   }
 
@@ -65,16 +59,13 @@ function LoginCard() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Input id="password" type="password" autoComplete="current-password" minLength={8} required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-          {msg && <p className={msg.kind === "err" ? "text-sm text-destructive" : "text-sm text-emerald-800"}>{msg.text}</p>}
+          {msg && <p className="text-sm text-destructive">{msg}</p>}
           <Button type="submit" disabled={busy} className="h-12 w-full rounded-full text-base font-semibold">
-            {busy ? "Attendi…" : mode === "login" ? "Accedi" : "Crea account"}
+            {busy ? "Attendi…" : "Accedi"}
           </Button>
         </form>
-        <button type="button" className="mt-4 text-sm text-muted-foreground underline underline-offset-4" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMsg(null); }}>
-          {mode === "login" ? "Prima volta? Crea l'account" : "Hai già un account? Accedi"}
-        </button>
       </div>
     </div>
   );
